@@ -1,0 +1,218 @@
+:root {
+    --primary: #1b4332;
+    --secondary: #2d6a4f;
+    --accent: #52b788;
+    --light: #d8f3dc;
+    --white: #ffffff;
+    --dark: #081c15;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { margin:0; padding:0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+/* Navegación Glassmorphism */
+.glass-nav {
+    position: fixed; top: 0; width: 100%; padding: 20px 8%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000; transition: var(--transition);
+}
+
+.logo { font-size: 24px; font-weight: 800; color: var(--primary); }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 14px; text-transform: uppercase; }
+
+/* Hero Moderno */
+.hero {
+    height: 100vh; position: relative;
+    background: url('https://images.unsplash.com/photo-1495107333211-e12217839f51?auto=format&fit=crop&w=1500');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; padding: 0 8%; color: var(--white);
+}
+
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, rgba(8, 28, 21, 0.9) 0%, rgba(8, 28, 21, 0.2) 100%);
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+.hero-content h1 { font-size: 4.5rem; line-height: 1.1; margin: 20px 0; }
+.highlight { color: var(--accent); }
+.badge { background: var(--accent); padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+
+/* Botones con Efecto */
+.btn-main {
+    background: var(--accent); color: var(--dark); border: none;
+    padding: 15px 35px; border-radius: 30px; font-weight: 700;
+    cursor: pointer; transition: var(--transition);
+}
+.btn-main:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(82, 183, 136, 0.4); }
+
+/* Catálogo Moderno */
+.catalog-preview { padding: 100px 8%; background: #f9fffb; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+.product-card {
+    background: var(--white); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05); transition: var(--transition);
+}
+
+.img-wrapper { height: 250px; overflow: hidden; }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.product-card:hover img { transform: scale(1.1); }
+
+.card-info { padding: 30px; }
+.card-info span { color: var(--accent); font-weight: bold; font-size: 12px; }
+.card-info h4 { margin: 10px 0; font-size: 20px; }
+
+/* B2B Dark Section */
+.b2b-dark { background: var(--dark); color: var(--white); padding: 100px 8%; }
+.b2b-container { display: flex; align-items: center; gap: 80px; }
+.b2b-image img { width: 100%; border-radius: 30px; }
+.b2b-features { list-style: none; margin: 30px 0; }
+.b2b-features li { margin-bottom: 15px; display: flex; gap: 10px; color: var(--light); }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .b2b-container { flex-direction: column; text-align: center; }
+    .hero-content h1 { font-size: 3rem; }
+    .nav-links { display: none; }
+}
+
+
+
+/* --- Mejoras de Distribución General --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* --- Hero: Tipografía y Espaciado --- */
+.hero-content {
+    text-align: left;
+    padding-left: 5%;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin: 25px 0 40px 0;
+    max-width: 550px;
+    line-height: 1.8;
+    color: var(--light);
+}
+
+/* --- Stats: Diseño de Tarjetas Flotantes --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 100px;
+    margin-top: -50px; /* Eleva las stats sobre el hero */
+    position: relative;
+    z-index: 10;
+}
+
+.stat-item {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    transition: var(--transition);
+    border-bottom: 5px solid var(--accent);
+}
+
+.stat-item:hover {
+    transform: translateY(-15px);
+    background: var(--primary);
+    color: var(--white);
+}
+
+.stat-item h3 {
+    font-size: 3rem;
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.stat-item:hover h3 { color: var(--accent); }
+
+/* --- Nuestra Esencia: Diseño de Dos Columnas --- */
+.about-section {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 100px 8%;
+}
+
+.about-text h2 {
+    font-size: 2.8rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    margin-top: 10px;
+}
+
+/* --- Cobertura: Iconografía y Glassmorphism --- */
+.log-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.log-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 50px;
+    border-radius: 25px;
+    border: 1px solid var(--light);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.log-card i {
+    font-size: 3.5rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.log-card:hover {
+    box-shadow: 0 30px 60px rgba(45, 106, 79, 0.15);
+}
+
+/* --- Footer: Limpio y Organizado --- */
+footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 80px 8% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 100px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 50px;
+}
+
+.footer-links a {
+    display: block;
+    color: var(--light);
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover { color: var(--accent); padding-left: 10px; }
